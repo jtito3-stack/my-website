@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Who Is Jesus?</title>
+  <meta name="description" content="An educational resource about who Jesus is, his teachings, and a quiz to test your understanding.">
+  <style>
+    :root {
+      --yellow: #fcde67;
+      --blue: #5bccf6;
+      --dark: #030e12;
+      --bg: #030e12;
+      --text: #fcde67;
+      --header-bg: var(--blue);
+      --header-text: var(--dark);
+      --link-bg: var(--yellow);
+      --link-text: var(--dark);
+      --button-bg: var(--dark);
+      --button-text: var(--yellow);
+      --accent: var(--blue);
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      text-align: center;
+      padding: 1.5em 1em;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: var(--header-text);
+    }
+
+    #theme-toggle {
+      position: absolute;
+      top: 1em;
+      right: 1em;
+      padding: 0.5em 1em;
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #theme-toggle:hover {
+      opacity: 0.8;
+    }
+
+    nav {
+      margin-top: 0.5em;
+    }
+
+    nav a {
+      color: var(--link-text);
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 1em;
+      padding: 0.5em 1em;
+      background-color: var(--link-bg);
+      border-radius: 5px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--dark);
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+    }
+
+    main {
+      padding: 2em;
+      background-color: #041820;
+      min-height: 70vh;
+    }
+
+    h2, h3 {
+      color: var(--yellow);
+      margin-bottom: 0.5em;
+    }
+
+    p {
+      margin-bottom: 1.5em;
+      color: #fbeea0;
+    }
+
+    .hero-section {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/9/96/Bloch-SermonOnTheMount.jpg');
+      background-size: cover;
+      background-position: center 20%;
+      background-attachment: fixed;
+      padding: 60px 20px;
+      color: rgba(255, 135, 135, 0.842);
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-section .content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .page-nav a, button {
+    transition: all 0.3s ease;
+    }
+
+    .page-nav a:hover, button:hover {
+    transform: translateY(-3px); /* lift the button slightly */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2); /* add shadow */
+    background-color: var(--blue); /* highlight color */
+    color: var(--dark); /* make text pop */
+    }
+    .page-nav a:hover, button:hover {
+    background: linear-gradient(45deg, #5bccf6, #fcde67);
+    color: #030e12;
+    }
+     
+    .page-nav a:hover, button:hover {
+    transform: scale(1.1); /* slightly bigger */
+    transition: transform 0.2s ease-in-out;
+    }
+
+    .page-nav a {
+    position: relative;
+    overflow: hidden;
+    }
+
+    .page-nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: var(--blue);
+    bottom: 0;
+    left: -100%;
+    transition: all 0.3s ease;
+    }
+
+    .page-nav a:hover::after {
+    left: 0;
+    }
+    
+    /* Light mode variables */
+    body.light-mode {
+      --bg: #fefcf5;
+      --text: #1a1a1a;
+      --header-bg: #ffdf7e;
+      --header-text: #1a1a1a;
+      --link-bg: #5bccf6;
+      --link-text: #030e12;
+      --button-bg: #fcde67;
+      --button-text: #030e12;
+      --accent: #80c1ff;
+    }
+
+    iframe {
+      max-width: 100%;
+      border: none;
+    }
+    .page-nav a {
+    background: var(--yellow);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.8em 1.2em; /* bigger padding */
+    margin: 0.5em;
+    display: inline-block;
+    border-radius: 5px;
+    font-weight: bold; /* makes text bold */
+    font-size: 1.2rem; /* makes text bigger */
+    transition: 0.3s;
+}
+
+.page-nav a:hover {
+    background-color: var(--blue);
+    color: var(--dark);
+}
+    
+
+    footer {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      text-align: center;
+      padding: 1em;
+      font-size: 0.9em;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      header, main, footer {
+        padding: 1em;
+      }
+
+      nav a {
+        display: block;
+        margin: 0.5em auto;
+      }
+
+      #theme-toggle {
+        top: 0.5em;
+        right: 0.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header role="banner">
+  <h1>Who Is Jesus?</h1>
+  <button id="theme-toggle">🌙 Dark Mode</button>
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="./sample.html">Home</a>
+    <a href="./quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero-section">
+    <div class="content">
+      <h2>Who Is Jesus?</h2>
+      <p>Jesus Christ is the Son of God, our Saviour, and the centre of the Christian faith. He was sent by God the Father to bring hope, healing, and salvation to a broken world. Born of the Virgin Mary, fully God and fully man, Jesus lived a perfect, sinless life. Through His teachings, miracles, and deep compassion, He revealed God's love for all people.</p>
+      <p>But Jesus didn’t just come to teach—He came to save. He willingly died on the cross for our sins, taking the punishment we deserved, and three days later, He rose again, conquering death and offering eternal life to all who believe in Him. This is the Good News—the Gospel—that through Jesus, we can be forgiven, restored, and brought into a personal relationship with God.</p>
+      <blockquote>"I am the way, the truth, and the life. No one comes to the Father except through me." – <strong>John 14:6</strong></blockquote>
+      <p>He invites everyone to follow Him, to live in truth, grace, and love. He is not just a figure from the past—Jesus is alive today, and He continues to change lives all over the world.</p>
+    </div>
+  </section>
+
+  <section aria-label="Video about Jesus">
+    <h2>Watch: Who Is Jesus?</h2>
+    <iframe width="100%" height="315" 
+            src="https://www.youtube.com/embed/2mgUPt2KI08" 
+            title="Who Is Jesus? YouTube Video"
+            allowfullscreen></iframe>
+  </section>
+
+  <div class="page-nav">
+    <a href="./quiz.html">Go to Teachings</a>
+  </div>
+
+  <hr>
+
+  <section id="teachings" class="content-section">
+    <h2>Jesus’ Teachings</h2>
+    <p>Jesus’ teachings lie at the very heart of the Christian faith. He showed us how to live in a way that honours God and loves others. One of His key messages was to love God fully and to love our neighbours as ourselves — simple words with powerful meaning.</p>
+    <p>But Jesus didn’t stop at just talking about love. He demonstrated it by forgiving those who hurt Him, helping the poor, and standing up for truth and justice, even when it was difficult.</p>
+    <ul>
+      <li><strong>Be Peacemakers:</strong> In the famous Sermon on the Mount, Jesus said, <em>“Blessed are the peacemakers, for they shall be called children of God”</em> (Matthew 5:9). Living with kindness and working for peace are central to following Him.</li>
+      <li><strong>Forgive Others:</strong> Jesus taught that we should forgive others because God forgives us, freeing our hearts from bitterness and allowing peace to grow.</li>
+      <li><strong>Learn Through Parables:</strong> Jesus used stories to explain how God loves all people, especially those who feel lost or forgotten, helping us understand God’s kingdom.</li>
+      <li><strong>Live by Example:</strong> Jesus invites us to live with compassion, faith, and courage — making a difference by following His teachings every day.</li>
+    </ul>
+    <p>Overall, Jesus’ message challenges us to love deeply, forgive freely, and live with purpose and hope in the world.</p>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <p>&copy; 2025 – Made by Jacob Tito. All rights reserved.</p>
+  <p>Image credit: Carl Bloch painting from Wikimedia Commons (public domain)</p>
+  <p>Video by Alpha – used under YouTube embed permissions</p>
+</footer>
+
+<script>
+  // Quiz script here 
+  let score = 0;
+  let answered = 0;
+  function checkAnswer(button, isCorrect) {
+    if (isCorrect) {
+      button.classList.add("correct");
+      button.textContent += " ✓ Correct!";
+      score++;
+    } else {
+      button.classList.add("wrong");
+      button.textContent += " ✗ Try again!";
+    }
+    const buttons = button.parentElement.querySelectorAll("button");
+    buttons.forEach(btn => btn.disabled = true);
+    answered++;
+    if (answered === 2) {
+      document.getElementById("scoreDisplay").textContent = `You got ${score} out of 2 correct.`;
+    }
+  }
+  function resetQuiz() {
+    score = 0;
+    answered = 0;
+    document.getElementById("scoreDisplay").textContent = "";
+    const allButtons = document.querySelectorAll(".quiz button");
+    allButtons.forEach(button => {
+      button.disabled = false;
+      button.classList.remove("correct", "wrong");
+      button.textContent = button.textContent.replace(" ✓ Correct!", "").replace(" ✗ Try again!", "");
+    });
+  }
+
+  // Dark/Light mode toggle
+  const toggle = document.getElementById('theme-toggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    if(document.body.classList.contains('light-mode')) {
+      toggle.textContent = '🌙 Dark Mode';
+    } else {
+      toggle.textContent = '☀️ Light Mode';
+    }
+  });
+</script>
+
+</body>
+</html>
